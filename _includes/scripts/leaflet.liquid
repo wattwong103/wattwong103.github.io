@@ -23,7 +23,14 @@
             attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
           }).addTo(map);
           let geoJSON = L.geoJSON(JSON.parse(jsonData)).addTo(map);
-          map.fitBounds(geoJSON.getBounds());
+          const bounds = geoJSON.getBounds();
+          map.fitBounds(bounds);
+          /* The layout can still shift after load (web fonts, a sidebar table of contents),
+             which leaves torn tiles and the shape off-screen. Re-measure once it settles. */
+          setTimeout(() => {
+            map.invalidateSize();
+            map.fitBounds(bounds);
+          }, 400);
         });
       }
     });

@@ -6,10 +6,6 @@ github_users:
 # instance is paused (503 DEPLOYMENT_PAUSED), so the text lives here instead.
 # Only public repositories belong in this list.
 github_repos:
-  - repo: wattwong103/trajectory-viz
-    description: Map dashboard for agent-based mobility output, first built for Pseudo-PFLOW. FastAPI, DuckDB, React, deck.gl.
-    language: Python
-    project: /projects/12_project/
   - repo: wattwong103/flood-vul-evac
     description: BKK/FLOW, an open-data flood exposure and evacuation platform for Bangkok on the PFLOW contract.
     language: Python

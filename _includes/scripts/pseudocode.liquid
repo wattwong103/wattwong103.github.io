@@ -46,6 +46,14 @@
           /* embed the visualization in the container */
           pseudocode.renderElement(pseudoCodeElement);
         });
+        /* pseudocode typesets its math outside MathJax's own pass, so MathJax has not added
+           the CSS for those characters yet and they render at zero width. Refresh it. */
+        if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+          MathJax.startup.promise.then(() => {
+            MathJax.startup.document.clear();
+            MathJax.startup.document.updateDocument();
+          });
+        }
       }
     });
   </script>
