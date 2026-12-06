@@ -2,7 +2,7 @@
 layout: post
 title: A solver, an assistant, and a flag that says simulated
 date: 2026-12-19
-description: An MCP server for Ansys Rocky. 25 tools, two backends, and why every response says whether its numbers came from the solver.
+description: An MCP server for Ansys Rocky — dozens of tools, two backends, and why every response says whether its numbers came from the solver.
 tags: coding open-source
 categories: research-notes
 featured: false
@@ -17,7 +17,7 @@ Rocky does have a Python client, [`ansys-rocky-core`](https://pypi.org/project/a
 
 ## What it can do
 
-There are 25 tools. They open and save projects, import walls, and define particles, inlets, outlets, the domain, and solver settings. They apply motion, start a run, and wait for it. Then they read curves, grid-function statistics, and selections. One more tool runs arbitrary Python in a persistent session, for everything the other 25 do not cover.
+The tools open and save projects, import walls, and define conveyors, particles, materials, inlets, outlets, the domain, and solver settings — since November also SPH fluid boundaries, particle breakage, and wall wear. They apply motion, start, stop, or extend a run, and wait for it. Then they read curves, grid-function statistics, and selections. One more tool runs arbitrary Python in a persistent session, for everything the others do not cover.
 
 ## The part I care about
 

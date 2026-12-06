@@ -344,8 +344,8 @@
     {
       "name": "Spatiotemporal Dynamics of Land Use and Ridership: A Geographically Weighted Regression Analysis of Bangkok's MRT Blue Line",
       "publisher": "Public Transport (special issue) — 16th Int. Conference on Advanced Systems in Public Transport (CASPT 2025)",
-      "releaseDate": "2026",
-      "url": "",
+      "releaseDate": "2026-08-09",
+      "url": "https://doi.org/10.1007/s12469-026-00428-y",
       "summary": "Geographically weighted regression linking land use and MRT Blue Line ridership across space and time."
     },
     {
@@ -514,6 +514,12 @@
       "summary": "Open-data research platform that applies the PFLOW people–activities–trips–trajectories contract to Bangkok flood exposure and evacuation connectivity, with a licence-aware source registry and immutable, auditable runs. Demonstration status; not a forecast.",
       "highlights": ["Open data", "Flood exposure", "Evacuation connectivity", "Reproducibility"],
       "startDate": "2026-09-01"
+    },
+    {
+      "name": "BusProject: Research from Bus GPS Alone (in progress)",
+      "summary": "What a city can learn from bus GPS with no passenger counts, fares, route IDs, or schedule. First study: how speed, distance, in-service hours, long stops, and map-matched paths degrade as GPS pings are thinned, on a multi-vendor Bangkok feed from January 2023. Aggregate outputs only.",
+      "highlights": ["In progress", "Bus GPS", "Measurement sensitivity", "Design fixed in advance"],
+      "startDate": "2026-11-01"
     },
     {
       "name": "AI for Railway Infrastructure (Book Chapter)",

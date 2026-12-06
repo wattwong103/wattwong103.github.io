@@ -110,6 +110,9 @@
     - title: "BKK/FLOW: Bangkok Flood Exposure and Evacuation (open source)"
       year: 2026 - now
       maindescription: Open-data platform applying the PFLOW people–activities–trips–trajectories contract to Bangkok flood exposure and evacuation connectivity. Demonstration status; not a forecast.
+    - title: "BusProject: Research from Bus GPS Alone (in progress)"
+      year: 2026 - now
+      maindescription: How bus-GPS measurements (speed, distance, in-service hours, long stops, map-matched paths) degrade as pings are thinned, on a multi-vendor Bangkok feed from January 2023. Aggregate outputs only.
     - title: AI for Railway Infrastructure (Book Chapter)
       institution: Elsevier — “Artificial Intelligence for Railway Infrastructure”
       year: 2024
@@ -127,6 +130,9 @@
     - title: "Spatiotemporal Dynamics of Land Use and Ridership: A Geographically Weighted Regression Analysis of Bangkok's MRT Blue Line"
       year: 2026
       maindescription: "Public Transport (special issue) — 16th Int. Conference on Advanced Systems in Public Transport (CASPT 2025)"
+      linkitems:
+        - link: https://doi.org/10.1007/s12469-026-00428-y
+          linkname: DOI
     - title: Data-driven machine learning prognostics of buckling failure modes in ballasted railway track
       year: 2024
       maindescription: "Discover Applied Sciences 6, 212"

@@ -1,38 +1,39 @@
 ---
 layout: page
-title: NaviCity
-description: Transportation routing application for optimizing travel cost and time
-img: assets/img/logo-2.png
+title: Bangkok Fares
+description: What it really costs to get around Bangkok — a door-to-door trip planner with the fare for every leg, a reach map, and a mode comparison (formerly NaviCity)
+img: assets/img/bangkok-fares.jpg
 importance: 4
 category: mobility
 github: https://github.com/wattwong103/transport-cost
 ---
 
-## NaviCity: Smart Transportation Routing Application
+Open it: [wattwong103.github.io/transport-cost](https://wattwong103.github.io/transport-cost/). Code: [github.com/wattwong103/transport-cost](https://github.com/wattwong103/transport-cost).
 
-NaviCity is a specialized transportation routing application designed to help public transportation users in Bangkok optimize their journeys based on both cost and time considerations.
+This started as NaviCity, a trial with two separate modules — taxi and ride-hail, bus and rail. It is now one site, Bangkok Fares: what a trip really costs, leg by leg, on every mode you could take. Everything runs in the browser; there is no server.
 
-### Project Overview
+{% include figure.liquid loading="eager" path="assets/img/bangkok-fares.jpg" title="Bangkok Fares trip planner" class="img-fluid rounded z-depth-1" %}
 
-The application utilizes graph theory to create a comprehensive map of Bangkok's transportation network and implements advanced algorithms such as A\* (A-star) to identify optimal routes based on user preferences. Users can specify whether they prioritize cost savings, travel time, or a balance between the two.
+<div class="caption">
+    Siam to Mo Chit: the BTS is fastest at 43 THB, a bus is cheapest at 15 THB, and the planner shows both.
+</div>
 
-### Key Features
+### Three pages
 
-- **Multi-modal routing**: Integrates all public transportation options in Bangkok (BTS, MRT, buses, boats, etc.)
-- **Cost vs. Time Optimization**: Allows users to set their preferences between saving money or saving time
-- **Graph-based Network Representation**: Accurately models the complex transportation network of Bangkok
-- **Advanced Pathfinding Algorithms**: Uses A\* algorithm for efficient route calculation
-- **Real-time Updates**: Incorporates service disruptions and schedule changes when available
+- **Trip planner.** Door-to-door routes by rail, BMTA bus, boat, and walking, with the fare for every leg — plus the same trip by taxi, Grab, motorcycle taxi, and tuk-tuk. Every trip has a shareable URL.
+- **Reach map.** The fare or the travel time to every part of the city from any starting point, by public transport or by road.
+- **Compare modes.** What a trip of a given length costs on each mode, with every fare table and its source.
 
-### Current Status
+### How it routes
 
-NaviCity is currently in trial phase with two separate modules:
+Each bus route, boat service, and rail line keeps its identity in the graph, so a fare leg starts every time you board and is recomputed from that mode's own table as you ride. Three profiles — cheapest, recommended, fastest — weigh fare against minutes and walking. Platform changes inside one fare system are free, and the MRT Blue–Purple entry-fee discount is applied afterwards.
 
-1. **Taxi and Ride-sharing Module**: Focuses on optimizing private hire transportation options
-2. **Bus and Rail Module**: Focuses on optimizing public transportation routes
+### Data
 
-The application interface shown here represents the trial design and not the final product, which will ultimately integrate both modules into a seamless experience.
+- Bus and boat routes, stops, and headways come from the national GTFS feed published by the Office of Transport and Traffic Policy and Planning (OTP), Ministry of Transport, under CC BY 4.0. It replaced the 2018 BMTA feed the site used before.
+- Rail stations and lines come from OpenStreetMap (ODbL).
+- Fares come from operator announcements and news reports, each with its source and date. They were last checked on **6 December 2026**. A fare that could not be confirmed from a 2025–2026 source is marked as an estimate, and the site shows it that way.
 
-### Source
+### What it does not model
 
-The trial code is on GitHub: [wattwong103/transport-cost](https://github.com/wattwong103/transport-cost).
+The 40 THB daily cap on the Red and Purple lines, concession fares, and the 45 THB common fare for Thai nationals from 1 January 2027 are not applied per trip. A fare planner that quietly skips a cap is wrong for exactly the riders who use it most, so the gap is listed here rather than hidden.

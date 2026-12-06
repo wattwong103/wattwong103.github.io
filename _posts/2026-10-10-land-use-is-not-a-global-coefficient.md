@@ -10,6 +10,8 @@ featured: false
 
 Paper: Wongkaew, Wanichjaroenporn, Bunditsakulchai. Spatiotemporal dynamics of land use and ridership: a geographically weighted regression analysis of Bangkok’s MRT Blue Line. _Public Transport_ (2026), special issue of [CASPT 2025](https://www.caspt.org/); pages 1–45 as indexed. Earlier: abstract at the 3rd International Workshop on Geographic Modelling and Simulation (IWGMS 2024). On this site: [publications]({{ '/publications/' | relative_url }}).
 
+_Update, December 2026:_ the paper is online, published 9 August 2026: [doi.org/10.1007/s12469-026-00428-y](https://doi.org/10.1007/s12469-026-00428-y).
+
 I am not restating a table of local coefficients here. They belong in the paper. This is why we refused a single beta.
 
 ## Question
