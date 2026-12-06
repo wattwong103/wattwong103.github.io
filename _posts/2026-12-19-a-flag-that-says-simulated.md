@@ -6,6 +6,7 @@ description: An MCP server for Ansys Rocky. 25 tools, two backends, and why ever
 tags: coding open-source
 categories: research-notes
 featured: false
+tabs: true
 ---
 
 The Model Context Protocol (MCP) is how an AI assistant gets tools: a server describes what it can do, and the assistant calls it. Ansys ships MCP servers for Fluent, Mechanical, MAPDL, AEDT, CFX and Lumerical. It does not ship one for Rocky, its discrete element method (DEM) solver. DEM is how granular material gets simulated: bulk solids, powders and, if you work on railways, ballast.
@@ -29,6 +30,68 @@ So three rules:
 3. **The default never substitutes.** `auto` uses the real Rocky when it is installed. When it is not, it fails with an error that says what to install. It never switches to mock numbers on its own.
 
 This is the same rule this blog keeps applying. Pseudo-PFLOW does not show an unpublished fit. BKK/FLOW leaves flood depth empty rather than map a noise field. A tool that hands an assistant numbers should be at least as honest about where they came from as I try to be.
+
+## Connecting a client
+
+The server speaks standard MCP over stdio, so any MCP client can use it. These are the repository's own setup snippets, with the install path made generic. They start on the `mock` backend, so you can try them with no licence. Switch to `auto` once Rocky is installed.
+
+{% tabs client %}
+
+{% tab client claude-desktop %}
+
+In `%APPDATA%\Claude\claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ansys-rocky": {
+      "command": "C:\\path\\to\\ansys-rocky-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "ansys_rocky_mcp", "--backend", "mock"]
+    }
+  }
+}
+```
+
+{% endtab %}
+
+{% tab client claude-code %}
+
+```bash
+claude mcp add --scope user ansys-rocky "C:\path\to\ansys-rocky-mcp\.venv\Scripts\python.exe" -m ansys_rocky_mcp --backend mock
+```
+
+{% endtab %}
+
+{% tab client codex %}
+
+In `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.ansys-rocky]
+command = "C:\\path\\to\\ansys-rocky-mcp\\.venv\\Scripts\\python.exe"
+args = ["-m", "ansys_rocky_mcp", "--backend", "mock"]
+startup_timeout_sec = 90
+```
+
+{% endtab %}
+
+{% tab client minimax %}
+
+```json
+{
+  "mcpServers": {
+    "ansys-rocky": {
+      "type": "stdio",
+      "command": "C:\\path\\to\\ansys-rocky-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "ansys_rocky_mcp", "--backend", "mock"]
+    }
+  }
+}
+```
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Status
 

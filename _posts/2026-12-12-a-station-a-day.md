@@ -6,6 +6,8 @@ description: Eki-dle, a daily puzzle on Japan's 9,000 stations, and two rules it
 tags: japan railways open-source
 categories: mobility-innovation
 featured: false
+images:
+  compare: true
 ---
 
 [Eki-dle]({{ '/projects/15_project/' | relative_url }}) is a side project. It is also the cheapest way I know to learn a rail network: guess a station, get a distance and a direction, guess again. Play it at [wattwong103.github.io/Eki-dle](https://wattwong103.github.io/Eki-dle/). The code is on [GitHub](https://github.com/wattwong103/Eki-dle).
@@ -29,6 +31,15 @@ The data comes from [station_database](https://github.com/Seo-4d696b75/station_d
 **Never frame the map on the answer.** If the opening view is centred on the hidden station, the map has already told you. The opening bounds always use the whole selected area, never the answer. Tests guard this, along with the next rule.
 
 **Never let a label flash.** Map mode removes labels and place icons before drawing. When you switch modes or languages, the old frame stays covered until the new style has finished rendering. Otherwise a station name can show for one frame, which is exactly long enough to spoil the puzzle.
+
+## Day and night
+
+There is a day theme and a night theme, switched from the header. Drag the handle to compare them. The map underneath is the same in both, and only the frame around it changes.
+
+<img-comparison-slider>
+  {% include figure.liquid path="assets/img/eki-dle-day.jpg" class="img-fluid rounded z-depth-1" slot="first" %}
+  {% include figure.liquid path="assets/img/eki-dle-night.jpg" class="img-fluid rounded z-depth-1" slot="second" %}
+</img-comparison-slider>
 
 ## Small enough to load on a train
 
