@@ -19,7 +19,7 @@ Household travel surveys say almost nothing about **business vehicles**. Trucks 
 
 - **Unit:** the agent-day. **Geography:** 106 zones. **Judge:** published counts, totals and shares, not a loss curve.
 - **Provenance is part of the method.** Every trip rate has to be traceable to the table it came from. Without that, it is a simulator, not a synthetic population.
-- **Scale:** about 4.5 million daily trips from more than 1.5 million agents. The truck and taxi output loaded into trajectory-viz holds 4.43 million trips and 233 million waypoints.
+- **Scale:** about 4.5 million daily trips from more than 1.5 million agents.
 
 ### What it is for
 
@@ -29,7 +29,7 @@ Household travel surveys say almost nothing about **business vehicles**. Trucks 
 
 ### Tools
 
-The outputs are explored in [trajectory-viz]({{ '/projects/12_project/' | relative_url }}), an open-source dashboard I wrote for this work. It filters trips by hour, speed, dwell and detour, queries trip chains, and draws trails, OD arcs and heatmaps on the map.
+The outputs are explored in [trajectory-viz]({{ '/projects/12_project/' | relative_url }}), a dashboard I am building for this work (in progress). It filters trips by hour, speed, dwell, and detour, queries trip chains, and draws trails, OD arcs, and heatmaps on the map.
 
 The setup and the rules for reporting progress are in the blog post [Pseudo-PFLOW: making the freight that surveys miss]({{ '/blog/2026/pseudo-pflow/' | relative_url }}). Results that are not yet published stay off this site.
 

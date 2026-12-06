@@ -503,10 +503,9 @@
       "startDate": "2025-10-01"
     },
     {
-      "name": "trajectory-viz (open source)",
-      "url": "https://github.com/wattwong103/trajectory-viz",
-      "summary": "Interactive dashboard for agent-based mobility output, first built for the Pseudo-PFLOW truck and taxi ABMs (4.43M trips, 233M waypoints): FastAPI and DuckDB backend, React, deck.gl and MapLibre frontend, declarative source registry for any trajectory dataset.",
-      "highlights": ["Open source (MIT)", "DuckDB", "Geovisualization", "Agent-based models"],
+      "name": "trajectory-viz (in progress)",
+      "summary": "Interactive dashboard for agent-based mobility output, first built for the Pseudo-PFLOW truck and taxi ABMs: FastAPI and DuckDB backend, React, deck.gl and MapLibre frontend, declarative source registry for any trajectory dataset.",
+      "highlights": ["In progress", "DuckDB", "Geovisualization", "Agent-based models"],
       "startDate": "2026-04-01"
     },
     {

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Released [trajectory-viz]({{ '/projects/12_project/' | relative_url }}) v0.2 (alpha), an open-source dashboard for agent-based mobility output, first built for the Pseudo-PFLOW truck and taxi runs at CSIS.
+[trajectory-viz]({{ '/projects/12_project/' | relative_url }}) v0.2 (alpha): a dashboard for agent-based mobility output, first built for the Pseudo-PFLOW truck and taxi runs at CSIS. Still in progress.
