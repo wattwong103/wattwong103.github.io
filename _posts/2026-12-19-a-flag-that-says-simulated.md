@@ -9,13 +9,15 @@ featured: false
 tabs: true
 ---
 
-The Model Context Protocol (MCP) is how an AI assistant gets tools: a server describes what it can do, and the assistant calls it. Ansys ships MCP servers for Fluent, Mechanical, MAPDL, AEDT, CFX and Lumerical. It does not ship one for Rocky, its discrete element method (DEM) solver. DEM is how granular material gets simulated: bulk solids, powders and, if you work on railways, ballast.
+An assistant that can drive a solver can also hand you numbers no solver computed. This server is built around that.
+
+The Model Context Protocol (MCP) is how an AI assistant gets tools: a server describes what it can do, and the assistant calls it. By the repository’s count, Ansys ships MCP servers for Fluent, Mechanical, MAPDL, AEDT, CFX, and Lumerical — but not for Rocky, its discrete element method (DEM) solver. DEM is how granular material gets simulated: bulk solids, powders and, if you work on railways, ballast.
 
 Rocky does have a Python client, [`ansys-rocky-core`](https://pypi.org/project/ansys-rocky-core/). But a client is an API, not a tool an assistant can pick up. Without a server, someone writes the PyRocky boilerplate by hand every time. So I wrote [ansys-rocky-mcp]({{ '/projects/16_project/' | relative_url }}). It is an independent project under MIT, built on [`ansys-common-mcp`](https://common-mcp.docs.pyansys.com/) so it follows the same pattern as the PyAnsys servers.
 
 ## What it can do
 
-There are 25 tools. They open and save projects, import walls, and define particles, inlets, outlets, the domain and solver settings. They apply motion, start a run and wait for it. Then they read curves, grid-function statistics and selections. One more tool runs arbitrary Python in a persistent session, for everything the other 25 do not cover.
+There are 25 tools. They open and save projects, import walls, and define particles, inlets, outlets, the domain, and solver settings. They apply motion, start a run, and wait for it. Then they read curves, grid-function statistics, and selections. One more tool runs arbitrary Python in a persistent session, for everything the other 25 do not cover.
 
 ## The part I care about
 
@@ -29,7 +31,7 @@ So three rules:
 2. **The server tells the assistant to say so.** If `simulated` is true, the instructions require it to tell the user that the numbers did not come from Ansys Rocky.
 3. **The default never substitutes.** `auto` uses the real Rocky when it is installed. When it is not, it fails with an error that says what to install. It never switches to mock numbers on its own.
 
-This is the same rule this blog keeps applying. Pseudo-PFLOW does not show an unpublished fit. BKK/FLOW leaves flood depth empty rather than map a noise field. A tool that hands an assistant numbers should be at least as honest about where they came from as I try to be.
+Same rule as Pseudo-PFLOW and BKK/FLOW: no unpublished fit, no depth map drawn on noise. A tool that hands an assistant numbers has to say where they came from.
 
 ## Connecting a client
 
@@ -95,4 +97,4 @@ startup_timeout_sec = 90
 
 ## Status
 
-The full workflow has been tested end to end over a real MCP stdio connection, with 42 automated tests. It runs over stdio or HTTP and needs Python 3.12 or newer. The real backend needs Rocky 2024 R2 or newer. Setup for Claude, Codex, Cursor, MiniMax and Kimi is in the [repository](https://github.com/wattwong103/ansys-rocky-mcp).
+The README reports the full workflow verified end to end over a real MCP stdio connection, with 42 automated tests. It runs over stdio or HTTP and needs Python 3.12 or newer. The real backend needs Rocky 2024 R2 or newer. Setup for Claude, Codex, Cursor, MiniMax, and Kimi is in the [repository](https://github.com/wattwong103/ansys-rocky-mcp).

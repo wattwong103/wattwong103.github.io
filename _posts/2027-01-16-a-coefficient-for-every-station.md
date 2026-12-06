@@ -22,7 +22,7 @@ toc:
   - name: What GWR is not
 ---
 
-In [land use is not a global coefficient]({{ '/blog/2026/land-use-is-not-a-global-coefficient/' | relative_url }}) I kept saying that a citywide elasticity is a convenient lie. This post writes out the alternative once, so I can stop waving at it. The method is geographically weighted regression (GWR) <d-cite key="brunsdon1996gwr"></d-cite>. The application is our Blue Line paper <d-cite key="wongkaew2026gwr"></d-cite>. No coefficients from that paper appear here. They belong in the paper.
+In [land use is not a global coefficient]({{ '/blog/2026/land-use-is-not-a-global-coefficient/' | relative_url }}) I kept saying that a citywide elasticity is a convenient lie. This post writes out the alternative once, so I can stop waving at it. The method is geographically weighted regression (GWR) <d-cite key="brunsdon1996gwr"></d-cite>; the application is our Blue Line paper <d-cite key="wongkaew2026gwr"></d-cite>. No coefficients from that paper appear here. They belong in the paper.
 
 ## One coefficient for the whole line
 
@@ -32,7 +32,7 @@ $$
 y_i = \beta_0 + \sum_{k=1}^{p} \beta_k \, x_{ik} + \varepsilon_i
 $$
 
-Every station shares $$\beta_k$$. A square metre of office space next to Sukhumvit and next to Tha Phra moves ridership by the same amount, because the equation says so. That is not a finding. It is an assumption you can only see once you write the equation down.
+Every station shares $$\beta_k$$. One more unit of the same land-use variable moves ridership by the same amount at Sukhumvit and at Tha Phra — because the equation says so. That is not a finding. It is an assumption you only see once the equation is written down.
 
 ## A coefficient for every station
 
@@ -62,21 +62,21 @@ w_{ij} =
 \end{cases}
 $$
 
-The paper also repeats this across time slices of the day, so a coefficient can differ between the morning and the evening, not only between stations. That is the "spatiotemporal" in the title.
+The paper also repeats this across time slices of the day, so a coefficient can differ between the morning and the evening, not only between stations. That is the “spatiotemporal” in the title.
 
 ## The dial between them
 
-The bandwidth $$b$$ is the whole argument in one number.
+The **bandwidth** $$b$$ is the whole argument in one number.
 
 - As $$b$$ grows, every weight tends to one, and GWR turns back into the single citywide regression.
 - As $$b$$ shrinks, each station is fitted almost alone, and the coefficients start chasing noise.
 
-So the choice is not between "global" and "local". It is where on that dial the data can support you. GWR picks $$b$$ from the data, usually by cross-validation or a corrected AIC <d-cite key="fotheringham2002gwr"></d-cite>, instead of by taste. That is the part I trust most. The method has to earn its locality.
+So the choice is not between “global” and “local”. It is where on that dial the data can support you. In standard GWR the bandwidth is chosen from the data — usually by cross-validation or a corrected AIC <d-cite key="fotheringham2002gwr"></d-cite> — not by taste. That is the part of the method I trust most.
 
 ## What GWR is not
 
-It is not a causal design. A local coefficient says land use and ridership move together around this station. It does not say a new mall will add riders there. That needs an opening, an instrument or a panel with a shock: a different paper.
+It is not a causal design. A local coefficient says land use and ridership move together around this station; it does not say a new mall will add riders there. That needs a different paper — instruments, openings, or a panel with a shock.
 
 It is also easy to over-read. A map of local coefficients invites you to see geography in every colour change, and some of those changes are noise at the edge of the bandwidth. I would rather argue with a map like that than hide behind one star on a citywide beta. But the map is a description. It is the description Bangkok did not have, and that is enough for one paper.
 
-The [accessibility index]({{ '/blog/2026/accessibility-index-bangkok/' | relative_url }}) asks the complementary question: not how land use loads a station, but whether you can reach the city from it at all.
+Kongtup’s [accessibility index]({{ '/blog/2026/accessibility-index-bangkok/' | relative_url }}) asks the next question: not what loads a station, but who can reach it.

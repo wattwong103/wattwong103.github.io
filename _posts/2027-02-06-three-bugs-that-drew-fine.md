@@ -2,18 +2,18 @@
 layout: post
 title: Three bugs that drew fine
 date: 2027-02-06
-description: From the Shibuya atlas audit. A background in the wrong place, turns that vanished from routes, and lifts drawn at one end. None of them crashed, and all three looked right.
+description: From the Shibuya atlas audit — a background in the wrong place, turns that vanished from routes, and lifts drawn at one end. None of them crashed, and all three looked right.
 tags: coding tokyo open-source
 categories: research-notes
 featured: false
 code_diff: true
 ---
 
-The [station atlas]({{ '/projects/14_project/' | relative_url }}) had an audit before its 1.0.0 release. The audit found plenty of data problems, which [Shibuya has no denominator]({{ '/blog/2026/shibuya-has-no-denominator/' | relative_url }}) covers. It also found three rendering bugs. None of them crashed or threw a warning, and every screenshot looked fine. The code is MIT on [GitHub](https://github.com/wattwong103/transit-layout). The diffs below are the real ones, between the audited baseline and the release.
+I audited the [station atlas]({{ '/projects/14_project/' | relative_url }}) before its 1.0.0 release. Most of what I found was data, and [Shibuya has no denominator]({{ '/blog/2026/shibuya-has-no-denominator/' | relative_url }}) covers it. Three things were rendering bugs. None of them crashed or threw a warning, and every screenshot looked fine. The code is MIT on [GitHub](https://github.com/wattwong103/transit-layout); the diffs below are the real ones, between the audited baseline and the release.
 
 ## 1. A background in the wrong place
 
-Each floor plan is an SVG with a `viewBox`, four numbers: the x and y of the top-left corner, then the width and height. The background rectangle that catches clicks kept only the width and height, so it was always drawn at (0, 0).
+Each floor plan is an SVG, and its `viewBox` is four numbers — origin x, origin y, width, height. The background that catches clicks kept only the last two, so it was always drawn at (0, 0).
 
 <!-- prettier-ignore-start -->
 ```diff2html
@@ -42,11 +42,11 @@ index b6419dc..a5ad4ef 100644
 ```
 <!-- prettier-ignore-end -->
 
-B5's view box is `1040 20 310 860`. Its background started at x = 0 and ended at x = 310, while the visible area starts at x = 1040. Every one of the eight floors had a non-zero origin, and on four of them the background missed the visible area completely. Clicking empty floor to clear a selection did nothing there, and nothing looked wrong. The fix is two attributes, plus a split that also accepts commas.
+B5's view box is `1040 20 310 860`. Its background started at x = 0 and ended at x = 310, while the visible area starts at x = 1040. All eight floors had a non-zero origin, and on **four of them** the background missed the visible area completely. Clicking empty floor to clear a selection did nothing there, and nothing looked wrong. The fix is two attributes — plus a split that also accepts commas.
 
 ## 2. Turns that vanished from routes
 
-Route instructions merge consecutive walkway steps on the same floor, so the text says "walk to the gate" instead of five tiny steps. This was the merge:
+Route instructions merge consecutive walkway steps on the same floor, so the text says “walk to the gate” instead of five tiny steps. This was the merge:
 
 <!-- prettier-ignore-start -->
 {% highlight typescript linenos %}
@@ -117,6 +117,6 @@ Line 3 picks the upper landing, and lines 8 and 9 use its position for the whole
 
 ## The pattern
 
-All three bugs made the picture neater than the data. A background in the wrong place looked like empty floor. A route with no bends looked like a clean path. A lift with one end looked like a lift. Rendering code is very good at hiding this kind of error, because the output is designed to look tidy. The audit caught them by reading the code and the data against the drawing, not by looking at the drawing.
+All three bugs made the picture neater than the data. A background in the wrong place looked like empty floor; a route with no bends looked like a clean path; a lift with one end looked like a lift. Rendering code hides this kind of error by design — its job is a tidy picture. I caught them by reading the code and the data against the drawing. Looking at the drawing would not have.
 
-The release added 11 regression tests and runs them on every deploy.
+The release put 11 regression tests into the deploy workflow. The rule I took from it: if a picture can be neater than the data, test the data.

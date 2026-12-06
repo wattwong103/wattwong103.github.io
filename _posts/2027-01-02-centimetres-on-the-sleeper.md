@@ -2,14 +2,14 @@
 layout: post
 title: Centimetres on the sleeper
 date: 2027-01-02
-description: The railway flood index drawn as the track it measures. Ballast, sleeper, railhead, and what the control room does at each line.
+description: The railway Flood Risk Index drawn as the track it measures — ballast, sleeper, railhead — and what the control room does in each band.
 tags: railways research climate
 categories: research-notes
 featured: false
 tikzjax: true
 ---
 
-The [floodplain post]({{ '/blog/2026/when-the-railway-is-a-floodplain/' | relative_url }}) gave the Flood Risk Index as a table. A table hides the point of it. The thresholds are not round numbers someone liked. Each one is a part of the track.
+The Flood Risk Index reads off the track itself — water in the ballast, at the sleeper, over the railhead. [The floodplain post]({{ '/blog/2026/when-the-railway-is-a-floodplain/' | relative_url }}) gave it as a table. This is the drawing.
 
 <div class="tikz-figure">
 <script type="text/tikz">
@@ -44,19 +44,19 @@ The [floodplain post]({{ '/blog/2026/when-the-railway-is-a-floodplain/' | relati
 </script>
 </div>
 
-Below 30 cm the water is in the ballast. Between 30 and 60 cm it is around the sleeper and climbing the rail. Above 60 cm it is over the railhead, and past 70 cm nothing runs. The model's job is to say which band a kilometre of track will be in. It is not asked for a flood probability, because nobody in a control room acts on a probability.
+Two of the thresholds are parts of the track: the bottom of the sleeper at **30 cm** and the railhead at **60 cm**. The third, **70 cm**, is the margin over the railhead where operations stop. The model's job is to say which band a kilometre of track is in. It is not asked for a flood probability; the control room has a rule for each band, not for 0.37.
 
-## What each band means in the control room
+## What the control room does in each band
 
 <!-- prettier-ignore-start -->
-> ##### FRI 0 and 1: run, with caution
+> ##### FRI 0 and 1: run
 >
-> No water, or water in the ballast below the bottom of the sleeper (up to 30 cm). Trains run, with caution once there is water.
+> No water, or water in the ballast below the bottom of the sleeper (up to 30 cm). Trains run — with caution once there is water.
 {: .block-tip }
 
-> ##### FRI 2 and 3: slow down, then nearly stop
+> ##### FRI 2 and 3: slow, then almost stop
 >
-> At 31–60 cm the water is between the sleeper and the railhead, and trains run at reduced speed. At 61–70 cm it is over the railhead, and the line is down to minimal operations.
+> At 31–60 cm the water is between the sleeper and the railhead: reduced speed. At 61–70 cm it is over the railhead: minimal operations.
 {: .block-warning }
 
 > ##### FRI 4: close the line
@@ -65,15 +65,13 @@ Below 30 cm the water is in the ballast. Between 30 and 60 cm it is around the s
 {: .block-danger }
 <!-- prettier-ignore-end -->
 
-That is the whole index. Four lines on a drawing of a track, and an action for each band. Everything else in the project serves one job: putting a kilometre of track in the right band before the rain arrives.
+That is the whole index: four lines on a drawing of a track, and an action for each band.
 
 ## How a kilometre gets its band
 
-The [poster]({{ '/assets/pdf/PosterFlood.pdf' | relative_url }}) names five risk factors: average total rainfall, waterway density, land use, slope and elevation. A digital surface model places the track in the terrain, and flood simulation gives the water. Most location-years never flood, so ADASYN rebalanced the flooded cases before training. Extra Trees was the classifier we kept, with an F1 of **0.71** on the 2015–2016 test years. I would still lead with that number, not the 0.98 on training.
+Four risk-factor families went in — climate, drainage basin, slope, and elevation — with digital surface models to place the track in the terrain and twelve years of climate records (2005–2016). Most location-years never flood, so we used ADASYN on the flooded cases. Extra Trees was the classifier we kept: **0.71** F1 on the 2015–2016 test years. I lead with that number, not with the 0.98 on training. The [poster]({{ '/assets/pdf/PosterFlood.pdf' | relative_url }}) has the rest.
 
 ## The figures
-
-Click any figure to zoom.
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
@@ -108,8 +106,8 @@ Click any figure to zoom.
   Predicted risk along the network from north to south: ground in green, rail in brown, water in blue.
 </div>
 
-## What the drawing leaves out
+## Depth is all it sees
 
-The index is depth and nothing else. How fast the water moves, how long it stays, and what it does to the ballast after it drains are all outside it. A track that sat at FRI 1 for three days is not the same track afterwards. That would be a different question, and a geotechnical one, not a classifier.
+The index is depth and nothing else. How fast the water moves, how long it stays, and what it does to the ballast once it drains are all outside it. A track that sat at FRI 1 for three days is not the same track afterwards. That is a different question — a geotechnical one. A classifier will not answer it.
 
-The papers are the ICCBEI 2023 and ICRT 2024 orals on [publications]({{ '/publications/' | relative_url }}). The project page is [Railway Flood Risk Mapping]({{ '/projects/6_project/' | relative_url }}).
+The papers are the ICCBEI 2023 and ICRT 2024 orals on [publications]({{ '/publications/' | relative_url }}); the project is [Railway Flood Risk Mapping]({{ '/projects/6_project/' | relative_url }}). Same rule as the floodplain post: the index has to be a sentence in the control room.

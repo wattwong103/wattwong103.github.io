@@ -2,7 +2,7 @@
 layout: post
 title: The numbers under the noise field
 date: 2027-01-23
-description: BKK/FLOW in checkable form. The terrain transect as a notebook, what JRC actually saw, and the connectivity result drawn with its axis on purpose.
+description: BKK/FLOW in checkable form — the terrain transect as a notebook, what the satellite record saw, and the connectivity result on a truncated axis, said so.
 tags: research bangkok climate open-source
 categories: research-notes
 featured: false
@@ -12,7 +12,7 @@ chart:
   vega_lite: true
 ---
 
-[A flood map that is really a noise field]({{ '/blog/2026/a-flood-map-that-is-a-noise-field/' | relative_url }}) told the story. This post puts the numbers where you can check them: the terrain transect as a notebook you can rerun, a table of what the satellite record actually saw, and a chart of the one city-scale question it could answer. Everything here is from the public [repository](https://github.com/wattwong103/flood-vul-evac). Nothing is new.
+If BKK/FLOW leaves flood depth empty, the reason should be checkable. Here are the numbers behind [the noise-field post]({{ '/blog/2026/a-flood-map-that-is-a-noise-field/' | relative_url }}) — the transect, what JRC saw, and the one city-scale question it could answer. Everything here is in the public [repository](https://github.com/wattwong103/flood-vul-evac); none of it is new analysis. The tables come from a city run that has since been superseded, and they are labelled that way.
 
 ## The pipeline, in one picture
 
@@ -29,11 +29,11 @@ chart:
            U1 publish <-- V1 validation
 ```
 
-Each run writes its outputs as immutable artefacts with a manifest. The API reads only those runs, and the website reads only the API. When a number on the map looks wrong, you can trace it back to one run and one step.
+Each run writes its outputs as immutable artefacts with a manifest. The API reads only those runs, and the website reads only the API — so a number on the map can be traced back to one run and one step.
 
 ## The transect, as a notebook
 
-The notebook below is the whole argument for leaving flood depth empty. Thirty-two terrain samples across the Chao Phraya at Khlong San, about 150 m apart.
+Thirty-two terrain samples across the Chao Phraya at Khlong San, about 150 m apart. This notebook is the whole argument for leaving flood depth empty.
 
 {::nomarkdown}
 {% assign jupyter_path = "assets/jupyter/srtm-transect.ipynb" | relative_url %}
@@ -48,7 +48,7 @@ The notebook below is the whole argument for leaving flood depth empty. Thirty-t
 
 ## What the satellite record saw
 
-JRC Global Surface Water is observed, not modelled, so the city run uses it. These are annual water areas for the whole Bangkok Metropolitan Administration. They come from an earlier city run that is now kept as history, not as a current result.
+JRC Global Surface Water is observed, not modelled, so the city run used it. These are annual water areas for the whole Bangkok Metropolitan Administration, from the superseded run.
 
 <table data-toggle="table" data-sortable="true" data-classes="table table-hover">
   <thead>
@@ -60,16 +60,16 @@ JRC Global Surface Water is observed, not modelled, so the city run uses it. The
     </tr>
   </thead>
   <tbody>
-    <tr><td>2010</td><td>157.8473</td><td>1,625.4424</td><td>9.71%</td></tr>
-    <tr><td>2011</td><td>170.7147</td><td>1,638.1555</td><td>10.42%</td></tr>
-    <tr><td>2012</td><td>143.4223</td><td>1,634.6767</td><td>8.77%</td></tr>
-    <tr><td>2020</td><td>173.7170</td><td>1,641.4868</td><td>10.58%</td></tr>
+    <tr><td>2010</td><td>157.8</td><td>1,625.4</td><td>9.71%</td></tr>
+    <tr><td>2011</td><td>170.7</td><td>1,638.2</td><td>10.42%</td></tr>
+    <tr><td>2012</td><td>143.4</td><td>1,634.7</td><td>8.77%</td></tr>
+    <tr><td>2020</td><td>173.7</td><td>1,641.5</td><td>10.58%</td></tr>
   </tbody>
 </table>
 
-One confession belongs next to this table. An earlier version of these shares divided water by classified pixels only, and overstated water about six times. Most "no observation" pixels lie outside the area where JRC ever detected water, so they count as not water, not as unknown. The water areas never changed. The denominator did, and the denominator was the error.
+An earlier version of these shares was wrong. It divided water by classified pixels only and overstated water **about six times**. Most “no observation” pixels lie outside the area where JRC ever detected water, so they count as not water, not as unknown. The water areas never changed. The denominator did.
 
-## Connectivity, drawn
+## Connectivity
 
 The question is narrow: when road edges that touch water close, what share of the residents in water-touched cells can still reach the network? It was run for three closure assumptions in each of four years.
 
@@ -109,10 +109,10 @@ The question is narrow: when road edges that touch water close, what share of th
 }
 ```
 
-The y-axis starts at 95%. That is deliberate, and it is also how charts mislead, so read the numbers: everything sits between about 95.5% and 97.8%. Two things are real in it. Reopening roads never makes reachability worse, so each line stays in order. And the worst year depends on the closure rule: 2020 is worst with every wet edge closed, 2012 with only a quarter.
+The y-axis starts at 95% — read the numbers, not the slope. Everything sits between about **95.5%** and **97.8%**. Two things in it hold. In every year, closing fewer wet edges leaves more residents connected. And the worst year depends on the closure rule: 2020 with every wet edge closed, 2012 with a quarter of them.
 
-These are connectivity percentages, not evacuation success rates. Routing ignores one-way streets, foot access is an assumption, and the 1,034 candidate shelters, schools and hospitals in the city are tags, not verified capacity.
+These are connectivity percentages, not evacuation success rates. Routing ignores one-way streets, foot access is an assumption, and the 1,034 candidate shelters, schools, and hospitals in the city are tags, not verified capacity.
 
 ## What I would want next
 
-A terrain model whose error is smaller than the range it measures, an observed flood event to validate against, and shelter capacity checked with whoever runs the shelters. Until then this stays a demonstration, and the numbers stay exactly this narrow.
+A terrain model whose error is smaller than the range it measures, an observed flood event to validate against, and shelter capacity checked with whoever runs the shelters. Until then BKK/FLOW stays a demonstration, and the numbers stay exactly this narrow. An empty cell with a reason beats a map that traces the error.
