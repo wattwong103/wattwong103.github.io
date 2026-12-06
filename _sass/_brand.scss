@@ -218,3 +218,42 @@ input:focus-visible,
     vertical-align: baseline;
   }
 }
+
+// ---- Post figures that must not widen the page on phones ---------------------
+// Leaflet maps: keep the vector overlay inside the map box.
+.map.leaflet-container {
+  overflow: hidden;
+}
+
+// TikZJax draws at a fixed pixel width. Scale it down, or scroll inside its own box.
+.tikz-figure {
+  max-width: 100%;
+  overflow-x: auto;
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// diff2html: let the file header wrap and the diff scroll inside its own box.
+.d2h-file-header {
+  flex-wrap: wrap;
+  height: auto;
+}
+
+.d2h-file-wrapper {
+  overflow-x: auto;
+}
+
+// Blog pagination: wrap onto a second row on phones instead of widening the page.
+.pagination {
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+}
+
+// Vega-Lite: give the embed a real width so `"width": "container"` charts can size themselves.
+.vega-lite.vega-embed {
+  display: block;
+  width: 100%;
+}
