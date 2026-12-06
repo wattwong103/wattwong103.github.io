@@ -37,6 +37,10 @@ That run asked a narrow question: when road edges that touch water are closed, w
 
 City-scale flood depth and evacuation outcomes are left empty on purpose, each with a stated reason. Filling them needs terrain, hydraulic forcing, validation against real events and shelter capacity checked with operators.
 
+### Next: checking against points on the ground
+
+The next check scores flood surfaces against timed point observations — road flood-sensor depths and citizen flood reports — on 100 m blocks, against a ladder of simple baselines. It reports differences and intervals, with no rule that turns them into a claim of skill. It is a plausibility check, not calibration. The protocol (`psk-v1`) was fixed in November and its test harness is in review. There is no real run yet, so there is no result to show.
+
 ### Related
 
 - [A flood map that is really a noise field]({{ '/blog/2026/a-flood-map-that-is-a-noise-field/' | relative_url }}), on why city-scale flood depth is left empty.

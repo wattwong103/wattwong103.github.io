@@ -30,7 +30,7 @@ github_repos:
     site: https://wattwong103.github.io/th-open-transdata/
     project: /projects/8_project/
   - repo: wattwong103/transport-cost
-    description: NaviCity, bus and rail routing for Bangkok that trades travel cost against travel time.
+    description: Bangkok Fares (formerly NaviCity), a door-to-door trip planner with the fare for every leg, on the national GTFS feed.
     language: JavaScript
     site: https://wattwong103.github.io/transport-cost/
     project: /projects/2_project/

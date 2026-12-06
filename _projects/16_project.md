@@ -13,14 +13,16 @@ Code: [github.com/wattwong103/ansys-rocky-mcp](https://github.com/wattwong103/an
 
 ### Tools
 
-25 tools in six groups:
+Six groups of tools:
 
 - **Session:** status, connect, disconnect.
 - **Project:** create, open, save, close, and a full snapshot of the study.
-- **Study setup:** walls from geometry files, surfaces, particles, inlets, outlets, domain limits, solver settings and motion.
-- **Run control:** start, check progress, wait for completion.
-- **Results:** time-series curves, grid-function statistics, selections and processes.
+- **Study setup:** walls from geometry files, surfaces, feed and receiving conveyors, particles with size distributions and breakage, solid materials and their interactions, inlets and outlets, domain and periodicity, gravity, contact and thermal models, temperatures, motion, SPH wall boundaries, and wall wear.
+- **Run control:** start, check progress, wait, stop, extend, and clear results.
+- **Results:** time-series curves (read or saved to CSV), grid-function statistics, selections, processes, and STL export.
 - **Python escape hatch:** run arbitrary code in a persistent PyRocky session.
+
+The November update added most of the setup surface, including SPH fluids, particle breakage, and wall wear.
 
 ### Real numbers versus simulated numbers
 
