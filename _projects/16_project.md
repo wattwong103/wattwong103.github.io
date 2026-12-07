@@ -13,7 +13,7 @@ Code: [github.com/wattwong103/ansys-rocky-mcp](https://github.com/wattwong103/an
 
 ### Tools
 
-Six groups of tools:
+48 tools in six groups:
 
 - **Session:** status, connect, disconnect.
 - **Project:** create, open, save, close, and a full snapshot of the study.
@@ -32,6 +32,6 @@ Every response carries `backend` and `simulated` fields, and the server instruct
 
 ### Status
 
-The full workflow has been checked end to end over a real MCP stdio connection, with 42 automated tests. It runs over stdio by default or over HTTP, and needs Python 3.12 or newer.
+The full workflow has been checked end to end over a real MCP stdio connection. There are 69 automated tests; one needs a local Rocky install and is skipped without it. It runs over stdio by default or over HTTP, and needs Python 3.12 or newer.
 
 Blog: [A solver, an assistant, and a flag that says simulated]({{ '/blog/2026/a-flag-that-says-simulated/' | relative_url }}).
