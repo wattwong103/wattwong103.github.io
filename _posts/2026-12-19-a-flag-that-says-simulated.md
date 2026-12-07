@@ -2,7 +2,7 @@
 layout: post
 title: A solver, an assistant, and a flag that says simulated
 date: 2026-12-19
-description: An MCP server for Ansys Rocky — dozens of tools, two backends, and why every response says whether its numbers came from the solver.
+description: An MCP server for Ansys Rocky — 48 tools, two backends, and why every response says whether its numbers came from the solver.
 tags: coding open-source
 categories: research-notes
 featured: false
@@ -17,7 +17,7 @@ Rocky does have a Python client, [`ansys-rocky-core`](https://pypi.org/project/a
 
 ## What it can do
 
-The tools open and save projects, import walls, and define conveyors, particles, materials, inlets, outlets, the domain, and solver settings — since November also SPH fluid boundaries, particle breakage, and wall wear. They apply motion, start, stop, or extend a run, and wait for it. Then they read curves, grid-function statistics, and selections. One more tool runs arbitrary Python in a persistent session, for everything the others do not cover.
+There are 48 tools. They open and save projects, import walls, and define conveyors, particles, materials, inlets, outlets, the domain, and solver settings — since November also SPH fluid boundaries, particle breakage, and wall wear. They apply motion, start, stop, or extend a run, and wait for it. Then they read curves, grid-function statistics, and selections. One more tool runs arbitrary Python in a persistent session, for everything the others do not cover.
 
 ## The part I care about
 
@@ -97,4 +97,4 @@ startup_timeout_sec = 90
 
 ## Status
 
-The README reports the full workflow verified end to end over a real MCP stdio connection, with 42 automated tests. It runs over stdio or HTTP and needs Python 3.12 or newer. The real backend needs Rocky 2024 R2 or newer. Setup for Claude, Codex, Cursor, MiniMax, and Kimi is in the [repository](https://github.com/wattwong103/ansys-rocky-mcp).
+The README reports the full workflow verified end to end over a real MCP stdio connection, with 69 automated tests; one needs a local Rocky install and is skipped without it. It runs over stdio or HTTP and needs Python 3.12 or newer. The real backend needs Rocky 2024 R2 or newer. Setup for Claude, Codex, Cursor, MiniMax, and Kimi is in the [repository](https://github.com/wattwong103/ansys-rocky-mcp).
