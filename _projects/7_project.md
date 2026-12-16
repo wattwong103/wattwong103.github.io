@@ -4,8 +4,9 @@ title: Machine Learning Approach to Predict Railway Track Buckling
 description: XGBoost on 8,000 finite-element track scenarios predicts snap-through and progressive buckling, with a Thai case study
 img: assets/img/4.jpg
 importance: 4
-category: railways
+category: "Railways and infrastructure"
 related_publications: true
+permalink: /projects/track-buckling/
 ---
 
 ## Project Summary

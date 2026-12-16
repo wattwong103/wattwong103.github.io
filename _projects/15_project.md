@@ -4,8 +4,9 @@ title: Eki-dle (駅dle)
 description: A daily Japanese railway-station puzzle. Six modes, about 9,000 stations, new puzzles at midnight Japan time
 img: assets/img/eki-dle.jpg
 importance: 1
-category: software
+category: "Open-source tools"
 github: https://github.com/wattwong103/Eki-dle
+permalink: /projects/eki-dle/
 ---
 
 Play: [wattwong103.github.io/Eki-dle](https://wattwong103.github.io/Eki-dle/). Code: [github.com/wattwong103/Eki-dle](https://github.com/wattwong103/Eki-dle) (MIT).

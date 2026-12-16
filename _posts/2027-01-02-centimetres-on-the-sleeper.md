@@ -110,4 +110,4 @@ Four risk-factor families went in — climate, drainage basin, slope, and elevat
 
 The index is depth and nothing else. How fast the water moves, how long it stays, and what it does to the ballast once it drains are all outside it. A track that sat at FRI 1 for three days is not the same track afterwards. That is a different question — a geotechnical one. A classifier will not answer it.
 
-The papers are the ICCBEI 2023 and ICRT 2024 orals on [publications]({{ '/publications/' | relative_url }}); the project is [Railway Flood Risk Mapping]({{ '/projects/6_project/' | relative_url }}). Same rule as the floodplain post: the index has to be a sentence in the control room.
+The papers are the ICCBEI 2023 and ICRT 2024 orals on [publications]({{ '/publications/' | relative_url }}); the project is [Railway Flood Risk Mapping]({{ '/projects/railway-flood-risk/' | relative_url }}). Same rule as the floodplain post: the index has to be a sentence in the control room.

@@ -1,10 +1,12 @@
 ---
 layout: page
 title: ansys-rocky-mcp
+img: assets/img/ansys-rocky-mcp.jpg
 description: An MCP server for Ansys Rocky, the DEM solver, so AI assistants can set up, run and post-process Rocky studies
 importance: 3
-category: software
+category: "Open-source tools"
 github: https://github.com/wattwong103/ansys-rocky-mcp
+permalink: /projects/ansys-rocky-mcp/
 ---
 
 Code: [github.com/wattwong103/ansys-rocky-mcp](https://github.com/wattwong103/ansys-rocky-mcp) (MIT). This is an independent project.

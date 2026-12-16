@@ -5,7 +5,7 @@ permalink: /projects/
 description: Current UTokyo work, railway and mobility projects, earlier CUTI / ARIISE collaborations, open-source software, collaborators and code.
 nav: true
 nav_order: 2
-display_categories: [tokyo, railways, mobility, software, other]
+display_categories: ["Current research at UTokyo", "Open-source tools", "Railways and infrastructure", "Transport and mobility"]
 horizontal: false
 ---
 
@@ -14,7 +14,7 @@ horizontal: false
 {% if site.enable_project_categories and page.display_categories %}
   <!-- Display categorized projects -->
   {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
+  <a id="{{ category | slugify }}" href=".#{{ category | slugify }}">
     <h2 class="category">{{ category }}</h2>
   </a>
   {% assign categorized_projects = site.projects | where: "category", category %}

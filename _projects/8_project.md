@@ -4,8 +4,9 @@ title: Thailand Transport Open Data Platform
 description: An initiative to collect, standardize, and democratize transportation data across Thailand
 img: assets/img/transport-data.png
 importance: 3
-category: mobility
+category: "Transport and mobility"
 github: https://github.com/wattwong103/th-open-transdata
+permalink: /projects/thailand-transport-open-data/
 ---
 
 # Thailand Transport Open Data Platform

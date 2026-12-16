@@ -9,31 +9,31 @@ github_repos:
   - repo: wattwong103/flood-vul-evac
     description: BKK/FLOW, an open-data flood exposure and evacuation platform for Bangkok on the PFLOW contract.
     language: Python
-    project: /projects/13_project/
+    project: /projects/bkk-flow/
   - repo: wattwong103/transit-layout
     description: Shibuya Station Atlas, an interactive 3D model and 2D floor plan of the station and its exits.
     language: TypeScript
     site: https://wattwong103.github.io/transit-layout/
-    project: /projects/14_project/
+    project: /projects/shibuya-station-atlas/
   - repo: wattwong103/Eki-dle
     description: 駅dle, a daily Japanese railway-station puzzle with six modes.
     language: TypeScript
     site: https://wattwong103.github.io/Eki-dle/
-    project: /projects/15_project/
+    project: /projects/eki-dle/
   - repo: wattwong103/ansys-rocky-mcp
     description: MCP server for the Ansys Rocky DEM solver, with real and clearly labelled simulated backends.
     language: Python
-    project: /projects/16_project/
+    project: /projects/ansys-rocky-mcp/
   - repo: wattwong103/th-open-transdata
     description: Thailand Transport Open Data Platform, a browsable catalogue of Thai and international transport data sources.
     language: JavaScript
     site: https://wattwong103.github.io/th-open-transdata/
-    project: /projects/8_project/
+    project: /projects/thailand-transport-open-data/
   - repo: wattwong103/transport-cost
     description: Bangkok Fares (formerly NaviCity), a door-to-door trip planner with the fare for every leg, on the national GTFS feed.
     language: JavaScript
     site: https://wattwong103.github.io/transport-cost/
-    project: /projects/2_project/
+    project: /projects/bangkok-fares/
   - repo: wattwong103/research
     description: Source of the academic one-pager with papers, talks and awards.
     language: SCSS

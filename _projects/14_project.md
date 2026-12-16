@@ -4,8 +4,9 @@ title: Shibuya Station Atlas
 description: Interactive 3D model and 2D floor plan of Shibuya Station's levels, exits and connected buildings
 img: assets/img/transit-layout.jpg
 importance: 2
-category: software
+category: "Open-source tools"
 github: https://github.com/wattwong103/transit-layout
+permalink: /projects/shibuya-station-atlas/
 ---
 
 Open the atlas: [wattwong103.github.io/transit-layout](https://wattwong103.github.io/transit-layout/). Code: [github.com/wattwong103/transit-layout](https://github.com/wattwong103/transit-layout) (MIT).

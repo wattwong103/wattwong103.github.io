@@ -1,9 +1,11 @@
 ---
 layout: page
 title: Bus GPS alone
+img: assets/img/bus-gps.jpg
 description: In progress — what a city can learn from bus GPS when it has nothing else, starting with how bus-GPS measurements degrade as pings get sparser
 importance: 2
-category: mobility
+category: "Transport and mobility"
+permalink: /projects/bus-gps/
 ---
 
 Status: **in progress**. The code and the data are private, and there are no results to show yet.

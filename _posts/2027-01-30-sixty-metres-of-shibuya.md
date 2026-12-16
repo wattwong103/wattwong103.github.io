@@ -13,7 +13,7 @@ toc:
   sidebar: left
 ---
 
-The part of the [station atlas]({{ '/projects/14_project/' | relative_url }}) with a public source behind it is about 60 metres across. Everything else is drawn.
+The part of the [station atlas]({{ '/projects/shibuya-station-atlas/' | relative_url }}) with a public source behind it is about 60 metres across. Everything else is drawn.
 
 ## The sourced part
 

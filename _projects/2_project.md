@@ -4,8 +4,9 @@ title: Bangkok Fares
 description: What it really costs to get around Bangkok — a door-to-door trip planner with the fare for every leg, a reach map, and a mode comparison (formerly NaviCity)
 img: assets/img/bangkok-fares.jpg
 importance: 4
-category: mobility
+category: "Transport and mobility"
 github: https://github.com/wattwong103/transport-cost
+permalink: /projects/bangkok-fares/
 ---
 
 Open it: [wattwong103.github.io/transport-cost](https://wattwong103.github.io/transport-cost/). Code: [github.com/wattwong103/transport-cost](https://github.com/wattwong103/transport-cost).

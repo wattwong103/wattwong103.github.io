@@ -10,7 +10,7 @@ images:
   compare: true
 ---
 
-[Eki-dle]({{ '/projects/15_project/' | relative_url }}) is a side project. It is also the cheapest way I know to learn a rail network: guess a station, get a distance and a direction, guess again. Play it at [wattwong103.github.io/Eki-dle](https://wattwong103.github.io/Eki-dle/). The code is on [GitHub](https://github.com/wattwong103/Eki-dle).
+[Eki-dle]({{ '/projects/eki-dle/' | relative_url }}) is a side project. It is also the cheapest way I know to learn a rail network: guess a station, get a distance and a direction, guess again. Play it at [wattwong103.github.io/Eki-dle](https://wattwong103.github.io/Eki-dle/). The code is on [GitHub](https://github.com/wattwong103/Eki-dle).
 
 Six modes — station, kana, line, map, code, and diagram — each with a new daily puzzle at midnight Japan time, and separate dailies by region, city, operator, Shinkansen, or JR. Station mode is the one that teaches geography, so most of this post is about it.
 

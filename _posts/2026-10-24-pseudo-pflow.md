@@ -8,7 +8,7 @@ categories: research-notes
 featured: false
 ---
 
-Status: **in progress**, CSIS / Sekimoto Lab, The University of Tokyo. Project card: [Pseudo-PFLOW]({{ '/projects/11_project/' | relative_url }}). This post is the question and the setup. It is not a results paper.
+Status: **in progress**, CSIS / Sekimoto Lab, The University of Tokyo. Project card: [Pseudo-PFLOW]({{ '/projects/pseudo-pflow/' | relative_url }}). This post is the question and the setup. It is not a results paper.
 
 ## Why it exists
 

@@ -3,8 +3,9 @@ layout: page
 title: BKK/FLOW
 description: Open-data platform for flood exposure, buildings and evacuation in Bangkok, built on the PFLOW people–activities–trips–trajectories contract
 importance: 1
-category: mobility
+category: "Open-source tools"
 github: https://github.com/wattwong103/flood-vul-evac
+permalink: /projects/bkk-flow/
 ---
 
 BKK/FLOW takes the PFLOW way of describing a city (people, their activities, their trips, their trajectories) to Bangkok and asks what flooding does to it. It uses only open data: OpenStreetMap, WorldPop and JRC Global Surface Water, checked through a licence-aware source registry.

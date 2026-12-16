@@ -72,6 +72,6 @@ Hold out the test set first and never oversample it. Oversample inside each trai
 
 **Train only in the FEM world.** Every fold is simulated track, and misalignment in the training set is a sine wave; real track is welds and tamping. The case study on one Thai alignment is the only step where reality is tested.
 
-The features were the right call. Lateral misalignment, torsional resistance, and the lateral displacement limit came out on top, and an engineer can read that. The case plots are in the [poster]({{ '/assets/pdf/PosterBuckling2.pdf' | relative_url }}) and the [project notes]({{ '/projects/7_project/' | relative_url }}); the paper is below.
+The features were the right call. Lateral misalignment, torsional resistance, and the lateral displacement limit came out on top, and an engineer can read that. The case plots are in the [poster]({{ '/assets/pdf/PosterBuckling2.pdf' | relative_url }}) and the [project notes]({{ '/projects/track-buckling/' | relative_url }}); the paper is below.
 
 The habit the paper taught me still holds: pick a label a maintainer already has a word for, then make the ML answer in that word.

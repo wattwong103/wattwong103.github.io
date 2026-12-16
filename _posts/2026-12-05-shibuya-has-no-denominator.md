@@ -8,7 +8,7 @@ categories: mobility-innovation
 featured: false
 ---
 
-In a four-step model a station is a node. In Shibuya it is eight levels, from the Ginza Line on 3F to platforms five floors underground, run by several operators. Which exit you take decides which street gets the crowd. I wanted to see that, so I built the [Shibuya Station Atlas]({{ '/projects/14_project/' | relative_url }}): a rotatable 3D model and a 2D floor plan that share the same geometry and selection. It is live at [wattwong103.github.io/transit-layout](https://wattwong103.github.io/transit-layout/).
+In a four-step model a station is a node. In Shibuya it is eight levels, from the Ginza Line on 3F to platforms five floors underground, run by several operators. Which exit you take decides which street gets the crowd. I wanted to see that, so I built the [Shibuya Station Atlas]({{ '/projects/shibuya-station-atlas/' | relative_url }}): a rotatable 3D model and a 2D floor plan that share the same geometry and selection. It is live at [wattwong103.github.io/transit-layout](https://wattwong103.github.io/transit-layout/).
 
 Version 1.0.0 covers the eight levels, eight surrounding building envelopes and 20 selected exits. Every shape in it is labelled schematic. This post is about why.
 

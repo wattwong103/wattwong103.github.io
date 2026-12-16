@@ -1,14 +1,16 @@
 ---
 layout: page
 title: trajectory-viz
+img: assets/img/trajectory-viz.jpg
 description: In progress — a map dashboard for agent-based mobility output. FastAPI and DuckDB backend, React, deck.gl, and MapLibre frontend
 importance: 3
-category: tokyo
+category: "Current research at UTokyo"
+permalink: /projects/trajectory-viz/
 ---
 
 Status: **in progress**. The repository is private while I work on it, so this page describes what the tool does, not a release you can download.
 
-trajectory-viz is the dashboard I am building to look at [Pseudo-PFLOW]({{ '/projects/11_project/' | relative_url }}) output — on the order of 4.5 million truck and taxi trips a day, too many to read as CSV or plot in a notebook. It started as a two-source viewer for those runs and is turning into a general tool for any trajectory data that can be written as trips and waypoints.
+trajectory-viz is the dashboard I am building to look at [Pseudo-PFLOW]({{ '/projects/pseudo-pflow/' | relative_url }}) output — on the order of 4.5 million truck and taxi trips a day, too many to read as CSV or plot in a notebook. It started as a two-source viewer for those runs and is turning into a general tool for any trajectory data that can be written as trips and waypoints.
 
 ### How it works
 

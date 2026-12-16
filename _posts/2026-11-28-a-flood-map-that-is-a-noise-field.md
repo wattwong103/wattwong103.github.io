@@ -8,7 +8,7 @@ categories: research-notes
 featured: false
 ---
 
-[BKK/FLOW]({{ '/projects/13_project/' | relative_url }}) asks a Tokyo question about Bangkok. PFLOW describes a city as people, their activities, their trips, and their trajectories. What happens to that picture when the water comes up? The code is on [GitHub](https://github.com/wattwong103/flood-vul-evac), and everything in it is built from open data: OpenStreetMap, WorldPop, and JRC Global Surface Water.
+[BKK/FLOW]({{ '/projects/bkk-flow/' | relative_url }}) asks a Tokyo question about Bangkok. PFLOW describes a city as people, their activities, their trips, and their trajectories. What happens to that picture when the water comes up? The code is on [GitHub](https://github.com/wattwong103/flood-vul-evac), and everything in it is built from open data: OpenStreetMap, WorldPop, and JRC Global Surface Water.
 
 The pilot is Khlong San, on the Thonburi bank of the Chao Phraya: 5.96 km², 115,959 modelled residents, and a walk network of 7,514 directed edges. The current demonstration release went out on 11 October.
 

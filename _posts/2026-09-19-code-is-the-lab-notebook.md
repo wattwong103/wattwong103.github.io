@@ -12,7 +12,7 @@ I do not have a separate “coding career.” The repositories are how the quest
 
 ## A city as a graph
 
-[NaviCity]({{ '/projects/2_project/' | relative_url }}) is the simplest version of the habit. Bangkok’s public transport is a graph: stations as nodes, BTS / MRT / bus / boat as edges, two weights on each edge — time and fare. Routing is A\*. The user picks which weight to minimise, or a mix. Two trial modules (taxi/ride-hail, bus/rail) instead of a fake “all modes, live, production” screenshot.
+[NaviCity]({{ '/projects/bangkok-fares/' | relative_url }}) is the simplest version of the habit. Bangkok’s public transport is a graph: stations as nodes, BTS / MRT / bus / boat as edges, two weights on each edge — time and fare. Routing is A\*. The user picks which weight to minimise, or a mix. Two trial modules (taxi/ride-hail, bus/rail) instead of a fake “all modes, live, production” screenshot.
 
 The code is public: [wattwong103/transport-cost](https://github.com/wattwong103/transport-cost). It is a trial. That is the point of putting it on GitHub rather than in a slide.
 
