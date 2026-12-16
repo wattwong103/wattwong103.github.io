@@ -1,0 +1,12 @@
+# Response headers for the Cloudflare Pages copy of the site (wongk.pages.dev).
+# Cloudflare reads this file from the built site; GitHub Pages ignores it.
+# https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=604800

@@ -30,3 +30,11 @@
     data-code="{{ site.pirsch_analytics }}"
   ></script>
 {% endif %}
+{% if site.enable_cloudflare_analytics %}
+  <!-- Cloudflare Web Analytics: cookie-free visitor counts -->
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "{{ site.cloudflare_analytics }}"}'
+  ></script>
+{% endif %}
