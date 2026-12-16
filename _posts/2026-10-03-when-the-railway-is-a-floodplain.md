@@ -13,7 +13,7 @@ Two orals, one problem: water on Thai railway tracks is not a binary GIS layer. 
 - ICCBEI 2023 (oral): [Risk assessment of railway tracks in floodplain area using digital surface model and computer vision](https://civil.eng.chula.ac.th/iccbei2023/Proceedings/ICCBEI2023-Prodeedings-completed.pdf) ([paper PDF](https://wattwong103.github.io/research/pdf/ICCBEI2023-Prodeedings-completed-101-108.pdf), [slides](https://wattwong103.github.io/research/pdf/Flood%20Presentation%20ICCBEI.pdf)).
 - ICRT 2024 (oral): [Integrating digital surface model for flood risk assessment of railway networks in Thailand](https://wattwong103.github.io/research/pdf/J0104.pdf).
 
-Project writeup, figures, poster: [Railway flood risk mapping]({{ '/projects/6_project/' | relative_url }}). The Elsevier chapter on track management under extreme events is in press; this post stays with the orals.
+Project writeup, figures, poster: [Railway flood risk mapping]({{ '/projects/railway-flood-risk/' | relative_url }}). The Elsevier chapter on track management under extreme events is in press; this post stays with the orals.
 
 ## Question
 

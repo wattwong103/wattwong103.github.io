@@ -10,7 +10,7 @@ featured: false
 
 [Pseudo-PFLOW]({{ '/blog/2026/pseudo-pflow/' | relative_url }}) produces trucks and taxis — on the order of 4.5 million trips a day. A CSV is not a way to look at that. A notebook map of a random sample is a way to fool yourself, because the sample is always the part that looks fine.
 
-So I am building [trajectory-viz]({{ '/projects/12_project/' | relative_url }}): a map you can ask questions of. Status: **in progress**. The code is private while I work on it.
+So I am building [trajectory-viz]({{ '/projects/trajectory-viz/' | relative_url }}): a map you can ask questions of. Status: **in progress**. The code is private while I work on it.
 
 ## What I needed to ask
 

@@ -1,10 +1,12 @@
 ---
 layout: page
 title: Generative Urban Foundation Model (GUFM)
+img: assets/img/gufm.jpg
 description: Decoder-only transformer generating realistic human-mobility trajectories across world cities from real data
 importance: 1
-category: tokyo
+category: "Current research at UTokyo"
 related_publications: true
+permalink: /projects/gufm/
 ---
 
 Investigator on the Generative Urban Foundation Model (GUFM) in Sekimoto Lab (IIS, CSIS), The University of Tokyo. GUFM generates realistic human-mobility trajectories across global cities from real data with a decoder-only transformer. In parallel it explores world models and diffusion methods.
@@ -37,5 +39,5 @@ The paper is {% cite wongkaew2026umfm %}, presented as a talk on November 3, 202
 
 ### Related
 
-- [Pseudo-PFLOW]({{ '/projects/11_project/' | relative_url }}), the source of the synthetic Tokyo trajectories used in the first experiments, and [trajectory-viz]({{ '/projects/12_project/' | relative_url }}), the dashboard for exploring that output.
+- [Pseudo-PFLOW]({{ '/projects/pseudo-pflow/' | relative_url }}), the source of the synthetic Tokyo trajectories used in the first experiments, and [trajectory-viz]({{ '/projects/trajectory-viz/' | relative_url }}), the dashboard for exploring that output.
 - [World models are the next layer for mobility]({{ '/blog/2026/world-models-for-mobility/' | relative_url }}) and the [Tokyo]({{ '/blog/2026/tokyo-world-model/' | relative_url }}) and [Bangkok]({{ '/blog/2026/bangkok-world-model/' | relative_url }}) follow-ups.

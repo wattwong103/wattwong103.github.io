@@ -56,6 +56,9 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  # Rebuild every day at 00:05 Japan time (15:05 UTC) so posts dated today go live.
+  schedule:
+    - cron: "5 15 * * *"
 
 permissions:
   contents: write

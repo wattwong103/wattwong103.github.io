@@ -4,7 +4,8 @@ title: Portal
 description: On-demand bus riding application using machine learning
 img: assets/img/portal.png
 importance: 5
-category: mobility
+category: "archive"
+permalink: /projects/portal/
 ---
 
 ## Portal: On-demand Bus Riding Application

@@ -9,7 +9,7 @@ featured: false
 code_diff: true
 ---
 
-I audited the [station atlas]({{ '/projects/14_project/' | relative_url }}) before its 1.0.0 release. Most of what I found was data, and [Shibuya has no denominator]({{ '/blog/2026/shibuya-has-no-denominator/' | relative_url }}) covers it. Three things were rendering bugs. None of them crashed or threw a warning, and every screenshot looked fine. The code is MIT on [GitHub](https://github.com/wattwong103/transit-layout); the diffs below are the real ones, between the audited baseline and the release.
+I audited the [station atlas]({{ '/projects/shibuya-station-atlas/' | relative_url }}) before its 1.0.0 release. Most of what I found was data, and [Shibuya has no denominator]({{ '/blog/2026/shibuya-has-no-denominator/' | relative_url }}) covers it. Three things were rendering bugs. None of them crashed or threw a warning, and every screenshot looked fine. The code is MIT on [GitHub](https://github.com/wattwong103/transit-layout); the diffs below are the real ones, between the audited baseline and the release.
 
 ## 1. A background in the wrong place
 

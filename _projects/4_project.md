@@ -1,9 +1,11 @@
 ---
 layout: page
 title: CUTI Research Portfolio
+img: assets/img/cuti.jpg
 description: Applied transport studies at the Chulalongkorn University Transportation Institute, 2021–2025, for national agencies and international partners
 importance: 7
-category: mobility
+category: "Transport and mobility"
+permalink: /projects/cuti-research-portfolio/
 ---
 
 From July 2021 to October 2025 I was a research associate at the [Chulalongkorn University Transportation Institute (CUTI)](http://www.cuti.chula.ac.th/). The work was applied: surveys, models and policy analysis for government agencies, airports and international partners. I worked with researchers in public transport, logistics, engineering economics and feasibility studies. Most of the analysis was done in R and Python, with QGIS for anything spatial.

@@ -13,7 +13,7 @@ An assistant that can drive a solver can also hand you numbers no solver compute
 
 The Model Context Protocol (MCP) is how an AI assistant gets tools: a server describes what it can do, and the assistant calls it. By the repository’s count, Ansys ships MCP servers for Fluent, Mechanical, MAPDL, AEDT, CFX, and Lumerical — but not for Rocky, its discrete element method (DEM) solver. DEM is how granular material gets simulated: bulk solids, powders and, if you work on railways, ballast.
 
-Rocky does have a Python client, [`ansys-rocky-core`](https://pypi.org/project/ansys-rocky-core/). But a client is an API, not a tool an assistant can pick up. Without a server, someone writes the PyRocky boilerplate by hand every time. So I wrote [ansys-rocky-mcp]({{ '/projects/16_project/' | relative_url }}). It is an independent project under MIT, built on [`ansys-common-mcp`](https://common-mcp.docs.pyansys.com/) so it follows the same pattern as the PyAnsys servers.
+Rocky does have a Python client, [`ansys-rocky-core`](https://pypi.org/project/ansys-rocky-core/). But a client is an API, not a tool an assistant can pick up. Without a server, someone writes the PyRocky boilerplate by hand every time. So I wrote [ansys-rocky-mcp]({{ '/projects/ansys-rocky-mcp/' | relative_url }}). It is an independent project under MIT, built on [`ansys-common-mcp`](https://common-mcp.docs.pyansys.com/) so it follows the same pattern as the PyAnsys servers.
 
 ## What it can do
 

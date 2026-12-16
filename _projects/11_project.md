@@ -2,9 +2,10 @@
 layout: page
 title: Pseudo-PFLOW
 description: Nationwide agent-based simulation of business vehicles for synthetic mobility analysis
-img: assets/img/traffic-flow.jpg
+img: assets/img/pseudo-pflow.jpg
 importance: 2
-category: tokyo
+category: "Current research at UTokyo"
+permalink: /projects/pseudo-pflow/
 ---
 
 Nationwide agent-based simulation of business vehicles generating 4.5 million daily trips for 1.5 million-plus truck and taxi agents across 106 zones, with calibration and cross-verification against source statistics.
@@ -25,11 +26,11 @@ Household travel surveys say almost nothing about **business vehicles**. Trucks 
 
 - A planner who wants national freight and taxi load on the network without waiting for a new establishment survey.
 - A researcher who wants a baseline of business-vehicle kilometres that a passenger-only four-step model will not give them.
-- A check on whether a generative mobility model is inventing truck-shaped trips or only commuting. Synthetic Tokyo resident trajectories from Pseudo-PFLOW are also the training data for the first [GUFM]({{ '/projects/10_project/' | relative_url }}) experiments.
+- A check on whether a generative mobility model is inventing truck-shaped trips or only commuting. Synthetic Tokyo resident trajectories from Pseudo-PFLOW are also the training data for the first [GUFM]({{ '/projects/gufm/' | relative_url }}) experiments.
 
 ### Tools
 
-The outputs are explored in [trajectory-viz]({{ '/projects/12_project/' | relative_url }}), a dashboard I am building for this work (in progress). It filters trips by hour, speed, dwell, and detour, queries trip chains, and draws trails, OD arcs, and heatmaps on the map.
+The outputs are explored in [trajectory-viz]({{ '/projects/trajectory-viz/' | relative_url }}), a dashboard I am building for this work (in progress). It filters trips by hour, speed, dwell, and detour, queries trip chains, and draws trails, OD arcs, and heatmaps on the map.
 
 The setup and the rules for reporting progress are in the blog post [Pseudo-PFLOW: making the freight that surveys miss]({{ '/blog/2026/pseudo-pflow/' | relative_url }}). Results that are not yet published stay off this site.
 

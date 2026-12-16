@@ -216,7 +216,7 @@ latest_posts:
 # -----------------------------------------------------------------------------
 
 # Dated posts in this repo run ahead of "today" as a publishing calendar.
-future: true
+future: false # posts dated in the future stay hidden until their date; the deploy workflow rebuilds daily
 
 # Markdown and syntax highlight
 markdown: kramdown

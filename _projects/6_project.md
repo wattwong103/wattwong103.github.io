@@ -4,7 +4,8 @@ title: Railway Flood Risk Mapping
 description: Development of flood risk maps for railway tracks in nationwide floodplain areas using digital surface models and machine learning
 img: assets/img/flood-risk-map.jpg
 importance: 5
-category: railways
+category: "Railways and infrastructure"
+permalink: /projects/railway-flood-risk/
 ---
 
 ## The Challenge: When Railways Meet Monsoons
