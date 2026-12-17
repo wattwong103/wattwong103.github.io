@@ -12,6 +12,39 @@
       {{ site.first_name }}
       {{ site.last_name }}
     </title>
+    {% capture landing_title %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+    {% assign landing_description = page.description | default: site.description | strip_newlines | strip %}
+    {% assign landing_image = page.og_image | default: site.og_image %}
+    {% if landing_image contains '://' %}
+      {% assign landing_image_url = landing_image %}
+    {% elsif landing_image contains '/' %}
+      {% assign landing_image_url = landing_image | absolute_url %}
+    {% elsif landing_image %}
+      {% assign landing_image_url = landing_image | prepend: '/assets/img/' | absolute_url %}
+    {% endif %}
+    <meta name="author" content="{{ landing_title }}">
+    <meta name="description" content="{{ landing_description | escape }}">
+    {% if site.keywords %}
+      <meta name="keywords" content="{{ site.keywords | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ '/' | absolute_url }}">
+    {% if site.serve_og_meta %}
+      <meta property="og:site_name" content="{{ landing_title }}">
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="{{ landing_title }}">
+      <meta property="og:url" content="{{ '/' | absolute_url }}">
+      <meta property="og:description" content="{{ landing_description | escape }}">
+      {% if landing_image_url %}
+        <meta property="og:image" content="{{ landing_image_url }}">
+      {% endif %}
+      <meta property="og:locale" content="{{ site.lang | default: 'en' }}">
+      <meta name="twitter:card" content="summary">
+      <meta name="twitter:title" content="{{ landing_title }}">
+      <meta name="twitter:description" content="{{ landing_description | escape }}">
+      {% if landing_image_url %}
+        <meta name="twitter:image" content="{{ landing_image_url }}">
+      {% endif %}
+    {% endif %}
     <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link
       rel="stylesheet"
