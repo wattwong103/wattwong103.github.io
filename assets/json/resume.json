@@ -522,10 +522,10 @@
       "startDate": "2026-11-01"
     },
     {
-      "name": "AI for Railway Infrastructure (Book Chapter)",
-      "summary": "Author of a chapter in Elsevier's “Artificial Intelligence for Railway Infrastructure” on railway-track management under extreme events using machine learning — a case study in Thailand's tropical-climate regions.",
+      "name": "AI Methods in Railway Infrastructure Systems (Book Chapter)",
+      "summary": "Chapter 2 of Elsevier's “Artificial Intelligence Methods in Railway Infrastructure Systems”: Development of Flood Risk Map for Railway Tracks Using Digital Surface Model and Machine Learning, a case study in Thailand's tropical-climate regions.",
       "highlights": ["Book chapter", "Railway resilience", "Machine learning", "Tropical climate"],
-      "startDate": "2024-01-01"
+      "startDate": "2026-01-01"
     },
     {
       "name": "Land Use & Public-Transport Ridership Analysis",
