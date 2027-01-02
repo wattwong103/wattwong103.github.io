@@ -80,6 +80,34 @@ a:focus-visible {
   fill: var(--shiro);
 }
 
+/* ---- opening: the gift cord, tied in a plum knot (梅結び) ---- */
+.noshi {
+  display: none;
+}
+.tsutsumi .noshi {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--shiro);
+}
+.noshi svg {
+  width: clamp(190px, 34vmin, 340px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--aka);
+  stroke-width: 11;
+}
+.noshi path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+.noshi .fuchi {
+  stroke: var(--shiro);
+  stroke-width: 17.4;
+}
+
 /* ---- card face ---- */
 .omote {
   --u: min(112svh, 70vw);
