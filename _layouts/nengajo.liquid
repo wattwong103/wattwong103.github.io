@@ -1,7 +1,7 @@
 ---
 # New Year card (年賀状): a standalone red-and-white page with its own chrome.
 # Like the landing page, it deliberately skips the site header, footer, theme and dark mode.
-# The card face reads from `card:` in the post's front matter; the plum branches are in _includes/nengajo/.
+# The card face reads from `card:` in the post's front matter; the plum branches and the opening cord are in _includes/nengajo/.
 ---
 <!doctype html>
 <html lang="{{ page.lang | default: site.lang }}">
@@ -44,6 +44,11 @@
     <link rel="stylesheet" href="{{ '/assets/css/nengajo.css' | relative_url | bust_file_cache }}">
   </head>
   <body>
+    {% comment %} The gift cord shown while the card opens. It stays hidden without JavaScript and for reduced motion. {% endcomment %}
+    <div class="noshi" aria-hidden="true">{% include nengajo/mizuhiki.svg %}</div>
+    <script>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tsutsumi');
+    </script>
     <header class="omote">
       {% include nengajo/hatsuhi.svg %}
       <nav class="omote-nav" aria-label="กลับไปที่บล็อก">
@@ -83,24 +88,83 @@
     </footer>
 
     <script>
-      // The first sunrise: the sun and its clip move together, so the branch changes colour as the light reaches it.
+      // Opening: a red cord comes in from both sides, ties a plum knot (梅結び), lets go, and the sun rises behind it.
+      // Any tap, key or scroll unties it at once.
       (function () {
+        var root = document.documentElement;
+        if (!root.classList.contains('tsutsumi')) return;
+        var noshi = document.querySelector('.noshi');
+        var sides = noshi.querySelectorAll('.yoko');
+        var loops = noshi.querySelectorAll('[data-t]');
         var suns = document.querySelectorAll('.hatsuhi .hi');
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var from = 1180;
-        var to = 500;
-        var ms = 2400;
+        var inputs = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'];
+        // Milliseconds: the cord comes in, ties, rests, unties; then the sunrise.
+        var pull = 500;
+        var tie = 1100;
+        var rest = 350;
+        var untie = 700;
+        var rise = 2400;
+        var opened = pull + tie + rest;
         var start;
-        function set(y) {
-          for (var i = 0; i < suns.length; i++) suns[i].setAttribute('cy', y);
+        var skip = 0;
+
+        function clamp(t) {
+          return Math.max(0, Math.min(1, t));
+        }
+        function smooth(t) {
+          return t * t * (3 - 2 * t);
+        }
+        function easeOut(t) {
+          return 1 - Math.pow(1 - t, 4);
+        }
+        // side and knot run from 0 (not there) to 1 (fully drawn).
+        function cord(side, knot) {
+          var reach = innerWidth / 2 / (noshi.firstElementChild.getBoundingClientRect().width / 200);
+          for (var i = 0; i < sides.length; i++) {
+            var sign = i ? 1 : -1;
+            sides[i].setAttribute('d', sides[i].getAttribute('d').replace(/M-?[\d.]+/, 'M' + sign * (reach + 10)));
+            sides[i].style.strokeDashoffset = 1 - side;
+          }
+          for (var j = 0; j < loops.length; j++) {
+            var t = loops[j].dataset.t.split(' ');
+            loops[j].style.strokeDashoffset = 1 - clamp((knot - t[0]) / (t[1] - t[0]));
+          }
+        }
+        function sun(t) {
+          for (var i = 0; i < suns.length; i++) suns[i].setAttribute('cy', 1180 - 680 * easeOut(t));
+        }
+        function hurry() {
+          skip = Math.max(skip, opened - (start === undefined ? 0 : performance.now() - start));
+          stopListening();
+        }
+        function stopListening() {
+          inputs.forEach(function (name) {
+            removeEventListener(name, hurry);
+          });
         }
         function step(now) {
           if (start === undefined) start = now;
-          var t = Math.min((now - start) / ms, 1);
-          set(from + (to - from) * (1 - Math.pow(1 - t, 4)));
-          if (t < 1) requestAnimationFrame(step);
+          var t = now - start + skip;
+          var out = clamp((t - opened) / untie);
+          if (t < opened) {
+            cord(easeOut(clamp(t / pull)), smooth(clamp((t - pull * 0.75) / tie)));
+          } else if (out < 1) {
+            stopListening();
+            cord(1 - smooth(clamp(out * 2 - 1)), 1 - smooth(clamp(out * 1.6)));
+            noshi.style.backgroundColor = 'rgb(255 255 255 / ' + (1 - smooth(out)) + ')';
+          } else {
+            root.classList.remove('tsutsumi');
+          }
+          var risen = clamp((t - opened - untie * 0.75) / rise);
+          sun(risen);
+          if (risen < 1) requestAnimationFrame(step);
         }
-        set(from);
+
+        inputs.forEach(function (name) {
+          addEventListener(name, hurry, { passive: true });
+        });
+        cord(0, 0);
+        sun(0);
         requestAnimationFrame(step);
       })();
     </script>
