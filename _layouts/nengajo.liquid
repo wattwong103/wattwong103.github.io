@@ -1,0 +1,109 @@
+---
+# New Year card (年賀状): a standalone red-and-white page with its own chrome.
+# Like the landing page, it deliberately skips the site header, footer, theme and dark mode.
+# The card face reads from `card:` in the post's front matter; the plum branches are in _includes/nengajo/.
+---
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% capture author_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+    {% assign card_url = page.url | absolute_url %}
+    {% assign card_image = page.og_image | default: site.og_image | prepend: '/assets/img/' | absolute_url %}
+    <title>
+      {{ page.title }}
+      |
+      {{ site.title }}
+    </title>
+    <meta name="author" content="{{ author_name }}">
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="only light">
+    <link rel="canonical" href="{{ card_url }}">
+    {% if site.serve_og_meta %}
+      <meta property="og:site_name" content="{{ site.title }}">
+      <meta property="og:type" content="article">
+      <meta property="og:title" content="{{ page.title | escape }}">
+      <meta property="og:url" content="{{ card_url }}">
+      <meta property="og:description" content="{{ page.description | escape }}">
+      <meta property="og:image" content="{{ card_image }}">
+      <meta property="og:locale" content="th_TH">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="{{ page.title | escape }}">
+      <meta name="twitter:description" content="{{ page.description | escape }}">
+      <meta name="twitter:image" content="{{ card_image }}">
+    {% endif %}
+    <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans+JP&family=Zen+Antique&display=swap"
+    >
+    <link rel="stylesheet" href="{{ '/assets/css/nengajo.css' | relative_url | bust_file_cache }}">
+  </head>
+  <body>
+    <header class="omote">
+      {% include nengajo/hatsuhi.svg %}
+      <nav class="omote-nav" aria-label="กลับไปที่บล็อก">
+        <a href="{{ '/blog/' | relative_url }}">&larr; {{ site.blog_name }}</a>
+      </nav>
+      <div class="gashi" lang="ja">
+        <p class="gashi-main">{{ page.card.greeting }}</p>
+        <div class="gashi-side">
+          <p class="gashi-era">{{ page.card.era }}</p>
+          <p class="hanko">{{ page.card.zodiac }}</p>
+        </div>
+      </div>
+      <div>
+        <h1 class="bango">
+          <span class="sr">{{ page.title }}</span>
+          {% for c in page.card.letters -%}
+            <span class="ji" aria-hidden="true">{{ c }}</span>
+          {%- endfor %}
+          <span class="sen" aria-hidden="true"></span>
+          {% for c in page.card.digits -%}
+            <span aria-hidden="true">{{ c }}</span>
+          {%- endfor %}
+        </h1>
+        <p class="omote-sub">ส่งความสุข จากนอร์ธ</p>
+      </div>
+    </header>
+
+    {% capture mankai %}{% include nengajo/mankai.svg %}{% endcapture %}
+    {% comment %} The no-break space keeps ๆ from starting a line. {% endcomment %}
+    <main class="tegami">{{ content | replace: '<!-- mankai -->', mankai | replace: ' ๆ', '&nbsp;ๆ' }}</main>
+
+    <footer class="ato">
+      <span>เนื้อเพลง <span lang="ja">「咲き誇れ」</span> YOASOBI (คำร้อง/ทำนอง Ayase)</span>
+      <span
+        ><a href="{{ '/blog/' | relative_url }}">{{ site.blog_name }}</a> &nbsp; <a href="{{ '/about/' | relative_url }}">{{ author_name }}</a></span
+      >
+    </footer>
+
+    <script>
+      // The first sunrise: the sun and its clip move together, so the branch changes colour as the light reaches it.
+      (function () {
+        var suns = document.querySelectorAll('.hatsuhi .hi');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var from = 1180;
+        var to = 500;
+        var ms = 2400;
+        var start;
+        function set(y) {
+          for (var i = 0; i < suns.length; i++) suns[i].setAttribute('cy', y);
+        }
+        function step(now) {
+          if (start === undefined) start = now;
+          var t = Math.min((now - start) / ms, 1);
+          set(from + (to - from) * (1 - Math.pow(1 - t, 4)));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        set(from);
+        requestAnimationFrame(step);
+      })();
+    </script>
+    {% include scripts/analytics.liquid %}
+  </body>
+</html>
